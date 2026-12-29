@@ -1,0 +1,48 @@
+:root {
+  /* Creative Playground. Brand assets and metadata read these same tokens. */
+  --violet: #5746D9;
+  --pink: #F7CBE7;
+  --amber: #F4BA3E;
+  --mint: #97D7BC;
+  --cream: #FFF8E8;
+  --ink: #24243A;
+  --white: #FFFFFF;
+
+  --mission-maze: var(--violet);
+  --mission-build: var(--amber);
+  --mission-blitz: var(--mint);
+  --mission-strategy: var(--pink);
+  --hero: var(--pink);
+  --highlight: var(--amber);
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --primary: var(--violet);
+  --primary-foreground: var(--white);
+  --primary-hover: color-mix(in srgb, var(--primary) 78%, var(--ink));
+  --muted: color-mix(in srgb, var(--primary) 9%, var(--white));
+  --muted-foreground: color-mix(in srgb, var(--ink) 78%, var(--cream));
+  --border: color-mix(in srgb, var(--ink) 23%, var(--cream));
+  --ring: var(--violet);
+  --control: color-mix(in srgb, var(--ink) 64%, var(--white));
+  --campaign: var(--primary);
+  --campaign-hover: var(--primary-hover);
+  --campaign-shadow: var(--ink);
+  --surface-app: var(--cream);
+
+  /* Status is independent of mission identity. */
+  --status-success-bg: #DDF3E9;
+  --status-success-fg: #15523B;
+  --status-warning-bg: #FFEBC3;
+  --status-warning-fg: #684207;
+  --status-danger-bg: #FFE7E6;
+  --status-danger-fg: #91213C;
+  --status-info-bg: var(--muted);
+  --status-info-fg: var(--primary-hover);
+  --status-review-bg: #F9E5F2;
+  --status-review-fg: #693557;
+}
+
+[data-mission="maze"] { --mission-tone: var(--mission-maze); --mission-ink: var(--white); }
+[data-mission="build"] { --mission-tone: var(--mission-build); --mission-ink: var(--ink); }
+[data-mission="blitz"] { --mission-tone: var(--mission-blitz); --mission-ink: var(--ink); }
+[data-mission="strategy"] { --mission-tone: var(--mission-strategy); --mission-ink: var(--ink); }

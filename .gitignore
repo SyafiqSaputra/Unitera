@@ -1,0 +1,49 @@
+# Dependencies and local package manager configuration
+node_modules/
+.pnp
+.pnp.*
+.npm/
+.pnpm-store/
+.npmrc
+
+# Next.js, TypeScript, and test artifacts
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+test-results/
+blob-report/
+*.log
+
+# Local environment files and secret material
+.env
+.env.*
+*.env
+*.env.local
+!.env.example
+!.env.*.example
+.envrc
+.netrc
+.secrets/
+secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local deployment and Supabase CLI state
+.vercel/
+supabase/.branches/
+supabase/.temp/
+
+# Local OS files
+.DS_Store
+Thumbs.db

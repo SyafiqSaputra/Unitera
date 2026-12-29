@@ -1,0 +1,241 @@
+.access-shell {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  min-height: 100svh;
+  background: var(--white);
+}
+.access-identity {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.3rem, 5vw, 4rem);
+  overflow: clip;
+}
+.access-brand, .participant-header a { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+.access-lockup { display: grid; gap: 1.4rem; margin-block: auto; padding-block: 2.8rem; }
+.access-lockup p {
+  font: 800 clamp(2.3rem, 5.4vw, 5.4rem) / .94 var(--display-v4);
+  letter-spacing: -.048em;
+}
+.access-lockup svg { width: min(75%, 17rem); margin-inline: 12% 0; transform: rotate(-9deg); }
+.access-main {
+  width: min(100% - 3rem, 32rem);
+  margin: auto;
+  padding: clamp(1.75rem, 5vw, 4rem) 0;
+}
+.access-main h1, .participant-heading h1 {
+  font: 800 clamp(2.2rem, 5vw, 4.2rem) / 1.02 var(--display-v4);
+  letter-spacing: -.045em;
+  margin-bottom: .6rem;
+}
+.access-main > p, .participant-heading > p { color: var(--text-muted); }
+.access-main a:not([class]), .participant-content a:not([class]), .access-links a {
+  width: fit-content; min-height: 44px; display: inline-flex; align-items: center;
+  text-decoration: underline; text-underline-offset: .22em; font-weight: 650;
+}
+.access-shell .workflow-form, .participant-shell .workflow-form { margin-block: 1.1rem; }
+.access-shell .workflow-form input:not([type="checkbox"]), .access-shell select, .access-shell textarea,
+.participant-shell .workflow-form input:not([type="checkbox"]) {
+  min-height: 48px; border-color: var(--stroke); border-radius: var(--radius-control); background: var(--white); color: var(--ink);
+}
+.access-shell :is(button,a)[class*="bg-primary"], .participant-shell :is(button,a)[class*="bg-primary"] {
+  background: var(--action); color: var(--action-fg); min-height: 48px;
+  height: auto; white-space: normal; width: fit-content;
+}
+.access-shell .workflow-form > button[type="submit"] { width: 100%; }
+.password-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: .5rem; }
+.password-control button { min-height: 44px; min-width: 44px; font-weight: 650; border: 1px solid var(--stroke); border-radius: var(--radius-control); padding-inline: .75rem; }
+.access-main small, .access-main [role="status"] { color: var(--text-muted); }
+.access-main .enrollment-error { color: var(--status-danger-fg); }
+.access-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.enrollment-steps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem;
+  padding-block: .8rem; border-block: 1px solid var(--stroke-subtle); margin-block: .9rem;
+}
+.enrollment-steps li { display: flex; flex-wrap: wrap; gap: .26rem .45rem; align-items: center; font-size: .92rem; color: var(--text-muted); }
+.enrollment-steps li span { min-width: 1.45rem; min-height: 1.45rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--stroke); }
+.enrollment-steps [aria-current="step"] { color: var(--ink); font-weight: 750; }
+.enrollment-steps [aria-current="step"] span { background: var(--primary); color: var(--white); }
+.access-main .enrollment-heading { font-size: 1.55rem; }
+.access-main [role="alert"], .participant-shell [role="alert"] {
+  background: var(--status-danger-bg); color: var(--status-danger-fg); padding: .65rem .8rem; border-radius: var(--radius-control);
+}
+
+.participant-shell { background: var(--cream); }
+.participant-wrap { width: min(calc(100% - 2rem), 70rem); margin-inline: auto; }
+.participant-header .participant-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 70px; }
+.participant-header a { font-weight: 650; }
+.participant-nav {
+  display: flex; justify-content: center; gap: .5rem; padding: .5rem 1rem; background: var(--white);
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+.participant-nav a {
+  display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px;
+  color: var(--ink); font-weight: 650; border-radius: var(--radius-control); padding: .25rem .8rem;
+}
+.participant-nav a[aria-current="page"] { background: var(--primary); color: var(--white); }
+.participant-nav a:not([aria-current]):hover { text-decoration: underline; }
+.participant-content { padding-block: clamp(1.6rem, 4vw, 3.5rem); display: grid; gap: 1rem; }
+.participant-heading { padding-bottom: .8rem; border-bottom: 1px solid var(--stroke-subtle); }
+.participant-heading h1 { font-size: clamp(2rem, 4.8vw, 3.8rem); }
+.participant-content h2 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.1; font-weight: 750; }
+.participant-overview { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: start; gap: 1rem; }
+.participant-side { display: grid; gap: .8rem; }
+.participant-panel, .participant-pass-callout {
+  padding: clamp(1rem, 3vw, 2rem); border-radius: var(--radius-panel); background: var(--surface-raised);
+  border: 1px solid var(--stroke-subtle); min-width: 0;
+}
+.participant-pass-callout { display: grid; justify-items: start; position: relative; }
+.participant-pass-callout [class*="bg-primary"] { border: 2px solid var(--white); }
+.participant-pass-callout svg { width: clamp(3rem, 10vw, 6rem); margin-bottom: .95rem; }
+.participant-panel > * + *, .participant-pass-callout > * + * { margin-top: .65rem; }
+.participant-pass-callout > :is(p,.participant-status) { color: var(--text-muted); }
+.participant-pass-callout .participant-secondary { text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.participant-status strong { display: inline-block; border-radius: 999px; padding: .15rem .7rem; background: var(--status-info-bg); color: var(--status-info-fg); }
+.participant-status[data-status="APPROVED"] strong { background: var(--status-success-bg); color: var(--status-success-fg); }
+.participant-status:is([data-status="PENDING"],[data-status="WAITLISTED"]) strong { background: var(--status-warning-bg); color: var(--status-warning-fg); }
+.participant-status:is([data-status="REJECTED"],[data-status="CANCELLED"]) strong { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.participant-status p { margin-top: .45rem; }
+.participant-number { font-variant-numeric: tabular-nums; letter-spacing: .025em; }
+.participant-resources { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+.participant-narrow, .participant-empty { width: min(100%, 36rem); }
+.participant-facts { display: grid; margin-block: .65rem; }
+.participant-facts div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: .3rem .8rem; padding-block: .45rem; border-bottom: 1px solid var(--stroke-subtle); }
+.participant-facts dt { color: var(--text-muted); }
+.participant-facts dd { font-weight: 650; }
+
+.digital-pass {
+  width: min(100%, 31rem); border-radius: var(--radius-ticket); background: var(--white);
+  border: 1px solid var(--stroke-subtle); overflow: clip; justify-self: center;
+}
+.digital-pass header[data-surface="dark"] { --surface: var(--primary); --text: var(--white); }
+.digital-pass header { position: relative; padding: clamp(1rem, 5vw, 2rem); isolation: isolate; border-bottom: .4rem solid var(--highlight); }
+.digital-pass header h2 { margin-block: 1rem .3rem; }
+.digital-pass header .participant-number { display: block; margin-top: .6rem; }
+.digital-pass-mark { position: absolute; width: clamp(4rem, 20vw, 8rem); inset: .6rem .6rem auto auto; z-index: -1; opacity: .085; }
+.digital-pass-body { display: grid; justify-items: center; padding: 1rem .8rem; text-align: center; border-top: 1px dashed var(--stroke); gap: .6rem; }
+.digital-pass-qr { width: min(100%, 280px); aspect-ratio: 1; background: var(--white); }
+.digital-pass-qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.digital-pass-example { display: grid; place-items: center; border: 1px dashed var(--stroke); color: var(--text-muted); }
+.team-roster { padding: 0; overflow: clip; width: min(100%, 44rem); }
+.team-roster > header { padding: 1rem; }
+.team-roster > header svg { width: 3rem; margin-bottom: .5rem; }
+.team-roster > ul { margin: 0; padding: 0 1rem .75rem; }
+.team-roster li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: .5rem; border-bottom: 1px solid var(--stroke-subtle); padding: .65rem 0; align-items: start; }
+.team-roster li:last-child { border-bottom: 0; }
+.team-roster li em { color: var(--primary); font-style: normal; font-weight: 650; }
+.participant-agenda { display: grid; gap: .55rem; width: min(100%, 44rem); }
+.participant-agenda li { display: flex; align-items: start; gap: .85rem; padding: .85rem; border: 1px solid var(--stroke-subtle); border-radius: var(--radius-panel); background: var(--white); }
+.participant-agenda li[data-next] { border-color: var(--primary); border-inline-start: .32rem solid var(--primary); }
+.participant-agenda time { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.participant-agenda small { color: var(--primary); font-weight: 750; }
+.participant-missions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.participant-mission-icon { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; background: var(--mission-tone, var(--cream)); color: var(--mission-ink, var(--ink)); }
+.participant-mission-icon svg { width: 1.6rem; }
+
+@media (max-width: 767px) {
+  .access-shell, .participant-overview { grid-template-columns: minmax(0,1fr); }
+  .access-shell { grid-template-rows: auto 1fr; }
+  .access-identity { padding: .65rem 1rem; }
+  .access-lockup { display: none; }
+  .access-main { width: min(calc(100% - 2rem), 32rem); margin-block: 0; }
+  .participant-nav { position: fixed; z-index: 20; inset: auto 0 0; justify-content: stretch; padding: .35rem .5rem max(.35rem, env(safe-area-inset-bottom)); border-block-start: 1px solid var(--stroke); gap: .25rem; }
+  .participant-nav a { flex: 1; flex-direction: column; justify-content: center; min-width: 0; gap: .03rem; padding: .2rem; font-size: .92rem; min-height: 48px; }
+  .participant-content { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .participant-content :focus-visible { scroll-margin-bottom: 6rem; }
+}
+@media (max-width: 380px) {
+  .enrollment-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .team-roster li { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .access-lockup { animation: pass-enter 300ms cubic-bezier(.22,.70,.25,1) both; }
+  .digital-pass-mark { animation: pass-mark 380ms cubic-bezier(.22,.70,.25,1) both; }
+  @keyframes pass-enter { from { transform: translateY(6px); opacity: .75; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes pass-mark { from { transform: translateX(8px); opacity: .1; } to { transform: translateX(0); opacity: .085; } }
+}
+
+.access-shell[data-festival] {
+  align-items: stretch;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+  background: var(--pink);
+  gap: 0;
+}
+.access-shell[data-festival] .access-identity {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--primary);
+  color: var(--white);
+  padding: clamp(1rem,3.8vw,3.8rem);
+}
+.access-shell[data-festival] .access-brand { position: relative; z-index: 2; }
+.access-event-poster {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+  gap: clamp(.65rem,2svh,1.4rem);
+  flex: 1;
+  margin: clamp(1.4rem,4svh,3.5rem) 0 0;
+}
+.access-poster-type {
+  position: relative;
+  z-index: 1;
+  font: 800 clamp(2.75rem,6.3vw,7.15rem)/.88 var(--display-v4);
+  letter-spacing: -.066em;
+  padding-block: .25em;
+  margin: 0;
+}
+.access-poster-type em { color: var(--amber); font-style: normal; }
+.access-poster-art {
+  position: relative;
+  justify-self: end;
+  width: min(86%, 49svh, 32rem);
+  margin: 0 3% .65rem 0;
+  aspect-ratio: 1;
+}
+.access-poster-art::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: .5rem .55rem 0 var(--ink);
+}
+.access-poster-art img { position: relative; width: 100%; }
+.access-poster-art svg { position: absolute; width: 33%; inset: 0; margin: auto; color: var(--ink); transform: rotate(-10deg); }
+.access-poster-band {
+  position: relative;
+  margin: .3rem -4vw 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.55rem,2vw,2rem);
+  color: var(--ink);
+  background: var(--mint);
+  border-block: 2px solid var(--ink);
+  transform: rotate(-2.5deg);
+  font-weight: 750;
+  padding: .5rem 1rem;
+}
+.access-poster-band svg { width: 1.8rem; }
+.access-shell[data-festival] .access-main {
+  width: min(calc(100% - 3rem),32rem);
+  padding: clamp(1.25rem,3.7vw,3.3rem);
+  border: 2px solid var(--ink);
+  border-radius: 1.2rem;
+  box-shadow: .55rem .65rem 0 var(--ink);
+  background: var(--cream);
+}
+.access-shell[data-festival] .access-main h1 { font-size: clamp(2rem,4vw,3.7rem); margin-block: 0 .28em; }
+.access-shell[data-festival] .access-main input { background: var(--white); }
+@media (max-width: 767px) {
+  .access-shell[data-festival] { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; align-content: start; }
+  .access-shell[data-festival] .access-identity { padding: .4rem 1rem .65rem; }
+  .access-event-poster { grid-template-columns: minmax(0,1fr) auto; align-items: center; margin: 0; }
+  .access-poster-type { font-size: clamp(1.4rem,7vw,2.7rem); margin-top: .2rem; padding-block: .15em; }
+  .access-poster-art { width: min(23vw,5rem); margin: -.7rem 0 0; }
+  .access-poster-band { display: none; }
+  .access-shell[data-festival] .access-main { width: min(calc(100% - 2.4rem),31rem); margin-block: 1.15rem 2rem; }
+  .access-shell[data-festival] .access-main h1 { margin-block-start: .05em; }
+}
